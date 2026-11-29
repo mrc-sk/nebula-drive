@@ -367,6 +367,7 @@ export default {
     tasks: '任務管理',
     plugins: '外掛',
     aiSettings: 'AI 設定',
+    pluginBuilder: '插件製作器',
     about: '關於',
     exitAdmin: '離開後台',
     totalUsers: '使用者總數',

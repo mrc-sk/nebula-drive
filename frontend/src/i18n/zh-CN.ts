@@ -367,6 +367,7 @@ export default {
     tasks: '任务管理',
     plugins: '插件',
     aiSettings: 'AI 设置',
+    pluginBuilder: '插件制作器',
     about: '关于',
     exitAdmin: '退出后台',
     totalUsers: '用户总数',

@@ -367,6 +367,7 @@ export default {
     tasks: '작업 관리',
     plugins: '플러그인',
     aiSettings: 'AI 설정',
+    pluginBuilder: '플러그인 빌더',
     about: '정보',
     exitAdmin: '관리자 종료',
     totalUsers: '전체 사용자',

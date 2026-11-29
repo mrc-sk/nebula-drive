@@ -35,6 +35,7 @@ const SearchResults = lazy(() => import('./pages/SearchResults'))
 const AIAssistant = lazy(() => import('./pages/AIAssistant'))
 const CodeSpace = lazy(() => import('./pages/CodeSpace'))
 const AISettings = lazy(() => import('./pages/admin/AI'))
+const PluginBuilder = lazy(() => import('./pages/admin/PluginBuilder'))
 
 /**
  * 已安装 + 已登录 才能访问的页面的统一守卫。
@@ -384,6 +385,7 @@ export default function App() {
           <Route path="settings" element={<Settings />} />
           <Route path="tasks" element={<Tasks />} />
           <Route path="plugins" element={<Plugins />} />
+          <Route path="plugin-builder" element={<PluginBuilder />} />
           <Route path="ai" element={<AISettings />} />
           <Route path="about" element={<About />} />
           <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />

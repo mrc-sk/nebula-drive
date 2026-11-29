@@ -772,7 +772,50 @@ func ListPluginHooks(c *gin.Context) {
 		"meta": gin.H{
 			"protocolVersion": plugin.ProtocolVersion,
 			"outOfProcess":    outProcTotal(outProc),
+			"totalPoints":     plugin.TotalPoints(), // 803 = 核心 108 + 细分 695
+			"coreCount":       len(plugin.Hooks),
+			"fineCount":       len(plugin.FineHooks),
 		},
+	})
+}
+
+// ListAllPluginPoints 返回全部 803 个扩展点（核心 + 细粒度），供可视化插件制作器选点。
+// 核心点带实际订阅数；细粒度点带所属 core 与维度。
+func ListAllPluginPoints(c *gin.Context) {
+	inProc, outProc := plugin.ListSplit()
+	type point struct {
+		Name      string `json:"name"`
+		Group     string `json:"group"`
+		Doc       string `json:"doc"`
+		Kind      string `json:"kind"` // core | fine
+		Core      string `json:"core,omitempty"`
+		Dimension string `json:"dimension,omitempty"`
+		Mode      string `json:"mode,omitempty"`
+		Count     int    `json:"count"`
+	}
+	list := make([]point, 0, plugin.TotalPoints())
+	for _, m := range plugin.Hooks {
+		h := plugin.HookName(m.Name)
+		list = append(list, point{
+			Name: m.Name, Group: string(m.Group), Doc: m.Doc, Kind: "core",
+			Mode: plugin.HookModeOf(h).String(), Count: inProc[h] + outProc[h],
+		})
+	}
+	for _, p := range plugin.FineHooks {
+		h := p.Name
+		nameStr := string(p.Name)
+		dim := ""
+		if i := strings.LastIndex(nameStr, "."); i >= 0 {
+			dim = nameStr[i+1:]
+		}
+		list = append(list, point{
+			Name: nameStr, Group: string(p.Group), Doc: p.Doc, Kind: "fine",
+			Core: string(p.Core), Dimension: dim, Count: inProc[h] + outProc[h],
+		})
+	}
+	c.JSON(http.StatusOK, gin.H{
+		"code": 0, "data": list,
+		"meta": gin.H{"total": len(list), "protocolVersion": plugin.ProtocolVersion},
 	})
 }
 

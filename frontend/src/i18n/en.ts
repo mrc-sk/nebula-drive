@@ -367,6 +367,7 @@ export default {
     tasks: 'Tasks',
     plugins: 'Plugins',
     aiSettings: 'AI Settings',
+    pluginBuilder: 'Plugin Builder',
     about: 'About',
     exitAdmin: 'Exit Admin',
     totalUsers: 'Total Users',

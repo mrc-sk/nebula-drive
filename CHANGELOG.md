@@ -19,6 +19,7 @@
 | 5 | OT · 开放令牌 | 新增 **OT（Open Token）** 端点系统：带名字与细粒度 scope 的令牌，外部程序可经 `/ot/<token>/...` 路径、`X-Nebula-OT` 头或 `?ot=` 调用网盘模块。令牌只存哈希、明文仅创建时返回一次；支持列文件（`files:read`）、取图（`images:read`）、服务端 SSE 实时推图（`images:stream`），以及到期/撤销/scope 拦截。管理 API：`/api/ot/create`、`/api/ot`、`/api/ot/:id` |
 | 6 | Visual Studio 插件 | 新增 `visual-studio-extension/`：可装载的 `.vsix`（VS2019/2022）。设计器拖 `NdbButton` / `NdbImage`（WinForm + WPF，net472/6/8/10 四目标），侧面板配置端点、登录取 Token、申请 OT、测试调用与 SSE 实时图片预览；纯 CLI 构建（`build.ps1`），无需 VS IDE |
 | 7 | AI 免插件一键启用 | 新增本地 AI 一键启用：管理员先同意免责声明（v1.0，审计留痕），再一键下载本地推理运行时与 Qwen2.5-0.5B 模型、启动 127.0.0.1:8083 的 OpenAI 兼容网关，**自动把网盘 AI 配置指向本地**——全程无需手填远程端点。下载源可配置为内网镜像，带进度轮询、多源回退、大小上限与停止按钮；后端 `internal/localai` + 5 个管理 API，前端 AI 设置页新增卡片与免责弹窗 |
+| 8 | 扩展点 803 · 可视化制作器 | 扩展点从 108 个核心 hook 扩到 **803 个**（108 核心 + 695 细粒度点，形如 `onFileUploadBefore.docx`）。细分点由 `gen_hooks_fine.py` 生成，经统一 `Fine()/FineDecide()` 派发；核心 hook 触发时自动带出有订阅者的细分点，无订阅者零开销。新增 admin 插件制作器页面：图形化配置元数据/扩展点/权限/页面/设置项，实时预览并导出标准插件包 zip。`ListAllPluginPoints` API 返回全部 803 点 |
 
 ### 兼容说明
 

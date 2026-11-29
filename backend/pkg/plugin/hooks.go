@@ -229,6 +229,12 @@ func Fire(h HookName, ctx map[string]any) []error {
 	if d := currentDispatcher(); d != nil {
 		errs = append(errs, d.Dispatch(h, ctx)...)
 	}
+
+	// 细粒度扩展点（695 个）随所属核心 hook 一起派发。
+	// IsFinePoint 保证这里只对核心 hook 展开，避免 fireFineForCore -> Fire 递归。
+	if !IsFinePoint(h) {
+		errs = append(errs, fireFineForCore(h, ctx)...)
+	}
 	return errs
 }
 

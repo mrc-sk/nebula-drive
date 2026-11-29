@@ -367,6 +367,7 @@ export default {
     tasks: 'タスク管理',
     plugins: 'プラグイン',
     aiSettings: 'AI 設定',
+    pluginBuilder: 'プラグインビルダー',
     about: 'このアプリについて',
     exitAdmin: '管理パネルを終了',
     totalUsers: 'ユーザー総数',

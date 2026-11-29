@@ -84,6 +84,7 @@ const ADMIN_SUB = [
   { to: '/admin/policies', key: 'policies', Icon: Database, labelKey: 'policies' },
   { to: '/admin/invite-codes', key: 'inviteCodes', Icon: KeyRound, labelKey: 'inviteCodes' },
   { to: '/admin/plugins', key: 'plugins', Icon: Puzzle, labelKey: 'plugins' },
+  { to: '/admin/plugin-builder', key: 'pluginBuilder', Icon: Box, labelKey: 'pluginBuilder' },
   { to: '/admin/settings', key: 'settings', Icon: Settings, labelKey: 'settings' },
   { to: '/admin/ai', key: 'aiSettings', Icon: Sparkles, labelKey: 'aiSettings' },
   { to: '/admin/about', key: 'about', Icon: Info, labelKey: 'about' },

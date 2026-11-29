@@ -169,6 +169,7 @@ func Setup() *gin.Engine {
 			// 卸载与安装需要 RequireConfirm —— 它们会删目录、跑第三方代码。
 			admin.GET("/plugins", controllers.ListPlugins)
 			admin.GET("/plugins/hooks", controllers.ListPluginHooks)
+			admin.GET("/plugins/hooks/all", controllers.ListAllPluginPoints) // 803 个扩展点（制作器用）
 			admin.GET("/plugins/store", controllers.StorePluginCatalog)
 			admin.GET("/plugins/agreement", controllers.GetPluginAgreement)
 			admin.POST("/plugins/agreement", controllers.AcceptPluginAgreement)

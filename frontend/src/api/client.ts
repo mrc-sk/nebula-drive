@@ -117,6 +117,18 @@ export interface PluginTrustState {
 }
 
 /** 钩子元信息。 */
+/** 可视化插件制作器用的扩展点（核心 + 细粒度，合计 803） */
+export interface PluginPoint {
+  name: string
+  group: string
+  doc: string
+  kind: 'core' | 'fine'
+  core?: string
+  dimension?: string
+  mode?: 'sync' | 'async'
+  count: number
+}
+
 export interface HookInfo {
   name: string
   /** handler 总数（进程内 + 进程外） */
@@ -859,6 +871,7 @@ export const api = {
     // 旧的 togglePlugin 已随后端接口一起移除。
     plugins: () => request<ApiResult<PluginView[]>>('/api/admin/plugins'),
     pluginsHooks: () => request<ApiResult<HookInfo[]>>('/api/admin/plugins/hooks'),
+    pluginsHooksAll: () => request<ApiResult<PluginPoint[]>>('/api/admin/plugins/hooks/all'),
     pluginsStore: () => request<ApiResult<StorePlugin[]>>('/api/admin/plugins/store'),
     pluginAgreement: () => request<ApiResult<AgreementState>>('/api/admin/plugins/agreement'),
     acceptPluginAgreement: (version: number) =>
