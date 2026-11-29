@@ -217,6 +217,12 @@ func Setup() *gin.Engine {
 			admin.POST("/ai/test", controllers.TestAIConfig)
 			admin.GET("/ai/usage", controllers.AIUsage)
 			admin.GET("/ai/logs", controllers.AILogs)
+			// AI 免插件一键启用（本地模型）：免责声明 → 下载 → 启动 → 自动配置
+			admin.GET("/ai/local/disclaimer", controllers.AILocalDisclaimer)
+			admin.GET("/ai/local/status", controllers.AILocalStatus)
+			admin.POST("/ai/local/accept", controllers.AILocalAccept)
+			admin.POST("/ai/local/enable", controllers.AILocalEnable)
+			admin.POST("/ai/local/stop", controllers.AILocalStop)
 			admin.GET("/dashboard", controllers.Dashboard)
 			admin.POST("/upload-cert", controllers.UploadCert)
 			admin.GET("/ip-bans", controllers.ListIPBans)

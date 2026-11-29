@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next'
 import {
   Sparkles, Save, Loader2, Check, AlertCircle, Zap, ShieldCheck,
   Code2, Search, Tag, MessageSquare, FileText, Activity, RefreshCw,
+  Download, Power, Square, X,
 } from 'lucide-react'
-import { api, type AIConfig } from '../../api/client'
+import { api, type AIConfig, type AILocalStatus } from '../../api/client'
 
 const SCENES = [
   { key: 'search', labelKey: 'ai.sceneSearch', Icon: Search },
@@ -30,6 +31,61 @@ export default function AISettings() {
   const [saving, setSaving] = useState(false)
   const [testing, setTesting] = useState(false)
   const [toast, setToast] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null)
+
+  // AI 免插件一键启用（本地模型）
+  const [localStatus, setLocalStatus] = useState<AILocalStatus | null>(null)
+  const [disclaimer, setDisclaimer] = useState<{ version: string; text: string } | null>(null)
+  const [showDisclaimer, setShowDisclaimer] = useState(false)
+  const [localBusy, setLocalBusy] = useState(false)
+
+  const refreshLocal = () => {
+    api.ai.localStatus().then((r) => setLocalStatus(r.data)).catch(() => {})
+  }
+  useEffect(() => {
+    refreshLocal()
+    // 下载/启动阶段轮询进度
+    const id = window.setInterval(refreshLocal, 1500)
+    return () => window.clearInterval(id)
+  }, [])
+
+  const openLocalEnable = async () => {
+    setLocalBusy(true)
+    try {
+      const st = await api.ai.localStatus()
+      setLocalStatus(st.data)
+      if (!st.data.accepted) {
+        const d = await api.ai.localDisclaimer()
+        setDisclaimer(d.data)
+        setShowDisclaimer(true)
+        return
+      }
+      await api.ai.localEnable()
+      refreshLocal()
+      load() // 同步刷新 AI 配置（已自动指向本地）
+      flash('ok', '本地 AI 正在下载并启动，可在下方查看进度')
+    } catch (e) { flash('err', String(e)) }
+    finally { setLocalBusy(false) }
+  }
+
+  const confirmDisclaimer = async () => {
+    setLocalBusy(true)
+    try {
+      await api.ai.localAccept()
+      await api.ai.localEnable()
+      setShowDisclaimer(false)
+      refreshLocal()
+      load()
+      flash('ok', '已同意免责声明，本地 AI 开始下载')
+    } catch (e) { flash('err', String(e)) }
+    finally { setLocalBusy(false) }
+  }
+
+  const stopLocal = async () => {
+    setLocalBusy(true)
+    try { await api.ai.localStop(); refreshLocal(); flash('ok', '本地 AI 已停止') }
+    catch (e) { flash('err', String(e)) }
+    finally { setLocalBusy(false) }
+  }
 
   const load = () => {
     setLoading(true)
@@ -115,6 +171,79 @@ export default function AISettings() {
           {cfg.enabled ? t('ai.enabled') : t('ai.disabled')}
         </span>
       </div>
+
+      {/* AI 免插件一键启用：同意免责声明 → 下载运行时与模型 → 自动配置本地网关 */}
+      <div className="glass rounded-2xl p-4">
+        <div className="flex flex-wrap items-start gap-3">
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-emerald-500/40 to-cyan-glow/30">
+            <Download className="h-5 w-5 text-emerald-300" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-sm font-semibold text-white">AI 免插件一键启用</h2>
+              <span className={`rounded-lg px-2 py-0.5 text-[11px] ${
+                localStatus?.running ? 'bg-emerald-400/15 text-emerald-300'
+                  : localStatus?.phase === 'failed' ? 'bg-rose-400/15 text-rose-300'
+                  : 'bg-slate-500/15 text-slate-400'
+              }`}>
+                {localStatus?.running ? '本地模型运行中'
+                  : localStatus?.phase === 'downloading' ? `下载中 ${localStatus.progress}%`
+                  : localStatus?.phase === 'starting' ? '启动中…'
+                  : localStatus?.phase === 'failed' ? '启动失败'
+                  : '未启用'}
+              </span>
+            </div>
+            <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
+              无需填写远程 AI 端点：同意免责声明后一键下载本地模型，自动启动 OpenAI 兼容网关并接入网盘。模型只在本机运行，数据不上传云端。
+            </p>
+            {localStatus?.error && localStatus.phase !== 'running' && (
+              <p className="mt-1 text-[11px] text-amber-300">{localStatus.error}</p>
+            )}
+            {(localStatus?.phase === 'downloading' || localStatus?.phase === 'starting') && (
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                <div className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-glow transition-all"
+                  style={{ width: `${localStatus.progress}%` }} />
+              </div>
+            )}
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            {localStatus?.running ? (
+              <button type="button" onClick={stopLocal} disabled={localBusy}
+                className="btn-ghost flex h-9 items-center gap-1.5 text-xs">
+                <Square className="h-3.5 w-3.5" />停止
+              </button>
+            ) : (
+              <button type="button" onClick={openLocalEnable} disabled={localBusy || localStatus?.phase === 'downloading' || localStatus?.phase === 'starting'}
+                className="flex h-9 items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-500/80 to-cyan-glow/70 px-4 text-xs font-medium text-white disabled:opacity-40">
+                {localBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Power className="h-3.5 w-3.5" />}
+                {localStatus?.accepted ? '一键启用本地 AI' : '同意并下载'}
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* 免责声明弹窗 */}
+      {showDisclaimer && disclaimer && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4" onClick={() => setShowDisclaimer(false)}>
+          <div className="glass max-h-[80vh] w-full max-w-lg overflow-y-auto rounded-2xl p-6" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="h-5 w-5 text-amber-300" />
+              <h3 className="text-base font-semibold text-white">本地 AI 免责声明（v{disclaimer.version}）</h3>
+              <button type="button" onClick={() => setShowDisclaimer(false)} className="ml-auto text-slate-400 hover:text-white"><X className="h-4 w-4" /></button>
+            </div>
+            <pre className="mt-4 whitespace-pre-wrap rounded-xl bg-black/20 p-4 text-xs leading-relaxed text-slate-300">{disclaimer.text}</pre>
+            <div className="mt-5 flex justify-end gap-2">
+              <button type="button" onClick={() => setShowDisclaimer(false)} className="btn-ghost h-9 px-4 text-xs">取消</button>
+              <button type="button" onClick={confirmDisclaimer} disabled={localBusy}
+                className="flex h-9 items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-500/80 to-cyan-glow/70 px-4 text-xs font-medium text-white disabled:opacity-40">
+                {localBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
+                同意并下载
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
         <div className="space-y-4">

@@ -1041,7 +1041,39 @@ export const api = {
       }>>('/api/admin/ai/usage', { headers: authHeaders() }),
     logs: (limit = 50) =>
       request<ApiResult<any[]>>(`/api/admin/ai/logs?limit=${limit}`, { headers: authHeaders() }),
+
+    // AI 免插件一键启用（本地模型）
+    localDisclaimer: () =>
+      request<ApiResult<{ version: string; text: string }>>('/api/admin/ai/local/disclaimer', { headers: authHeaders() }),
+    localStatus: () =>
+      request<ApiResult<AILocalStatus>>('/api/admin/ai/local/status', { headers: authHeaders() }),
+    localAccept: () =>
+      request<ApiResult<AILocalStatus>>('/api/admin/ai/local/accept', {
+        method: 'POST', headers: authHeaders(),
+      }),
+    localEnable: () =>
+      request<ApiResult<AILocalStatus>>('/api/admin/ai/local/enable', {
+        method: 'POST', headers: authHeaders(),
+      }),
+    localStop: () =>
+      request<ApiResult<AILocalStatus>>('/api/admin/ai/local/stop', {
+        method: 'POST', headers: authHeaders(),
+      }),
   },
+}
+
+export interface AILocalStatus {
+  phase: 'idle' | 'downloading' | 'starting' | 'running' | 'failed'
+  progress: number
+  error?: string
+  accepted: boolean
+  disclaimer?: string
+  runtimePath?: string
+  modelPath?: string
+  running: boolean
+  port: number
+  model: string
+  url: string
 }
 
 /** 带 Bearer 的 multipart 上传（如 logo），不预设 Content-Type，由 FormData 自动设置 */

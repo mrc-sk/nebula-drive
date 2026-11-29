@@ -18,6 +18,7 @@
 | 4 | 管理员设置 | 修复后台设置「存了没用」的结构性问题：前端驼峰 key 与后端点号 key 命名错位，导致 20+ 项保存后不生效。新增双向 key 映射层 + 值字符串化（后端绑定 `map[string]string`）；WebDAV 方法改存 JSON 数组对齐后端。新增 20+ 个后端真读的设置项：安全响应头（CSP/HSTS/Frame-Options/Referrer，支持 off 关闭）、登录失败阈值与封禁时长、手动 IP 黑名单（精确 IP + CIDR）、三类限流、CORS 白名单、TLS 模式/域名等，均有 seed 默认值与测试 |
 | 5 | OT · 开放令牌 | 新增 **OT（Open Token）** 端点系统：带名字与细粒度 scope 的令牌，外部程序可经 `/ot/<token>/...` 路径、`X-Nebula-OT` 头或 `?ot=` 调用网盘模块。令牌只存哈希、明文仅创建时返回一次；支持列文件（`files:read`）、取图（`images:read`）、服务端 SSE 实时推图（`images:stream`），以及到期/撤销/scope 拦截。管理 API：`/api/ot/create`、`/api/ot`、`/api/ot/:id` |
 | 6 | Visual Studio 插件 | 新增 `visual-studio-extension/`：可装载的 `.vsix`（VS2019/2022）。设计器拖 `NdbButton` / `NdbImage`（WinForm + WPF，net472/6/8/10 四目标），侧面板配置端点、登录取 Token、申请 OT、测试调用与 SSE 实时图片预览；纯 CLI 构建（`build.ps1`），无需 VS IDE |
+| 7 | AI 免插件一键启用 | 新增本地 AI 一键启用：管理员先同意免责声明（v1.0，审计留痕），再一键下载本地推理运行时与 Qwen2.5-0.5B 模型、启动 127.0.0.1:8083 的 OpenAI 兼容网关，**自动把网盘 AI 配置指向本地**——全程无需手填远程端点。下载源可配置为内网镜像，带进度轮询、多源回退、大小上限与停止按钮；后端 `internal/localai` + 5 个管理 API，前端 AI 设置页新增卡片与免责弹窗 |
 
 ### 兼容说明
 
