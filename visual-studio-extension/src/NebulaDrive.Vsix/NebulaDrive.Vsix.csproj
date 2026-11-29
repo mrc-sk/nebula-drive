@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Visual Studio 扩展本体（不是 VS Code）。VSIX 宿主进程是 .NET Framework，
+    因此本体固定 net472；被分发的控件库见 ../NebulaDrive.Controls（net472/6/8/10）。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <GeneratePkgDeployManifest>false</GeneratePkgDeployManifest>
+    <CreateVsixContainer>false</CreateVsixContainer>
+    <DeployExtension>false</DeployExtension>
+    <NoWarn>$(NoWarn);WFO1000</NoWarn>
+    <AssemblyName>NebulaDrive.Vsix</AssemblyName>
+    <RootNamespace>NebulaDrive.Vsix</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VisualStudio.SDK" Version="17.10.40171" />
+    <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="17.9.3168" PrivateAssets="all" />
+    <ProjectReference Include="..\NebulaDrive.Controls\NebulaDrive.Controls.csproj" />
+  </ItemGroup>
+</Project>

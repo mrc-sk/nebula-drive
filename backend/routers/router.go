@@ -360,6 +360,15 @@ func Setup() *gin.Engine {
 			pat.DELETE("/:id", controllers.DeletePAT)
 		}
 
+		// OT（Open Token）令牌管理 —— autoAuto 端点的简化形态。
+		// 需登录：只有令牌所有者能创建/查看/撤销自己的 OT。
+		ot := api.Group("/ot", middleware.Auth(true))
+		{
+			ot.POST("/create", controllers.CreateOT)
+			ot.GET("", controllers.ListOTs)
+			ot.DELETE("/:id", controllers.RevokeOT)
+		}
+
 		// 付费体系（用户端）
 		api.GET("/plans", controllers.GetPlans)
 		planUser := api.Group("/plan", middleware.Auth(true))
@@ -391,6 +400,17 @@ func Setup() *gin.Engine {
 			pluginAdmin.POST("/backup", middleware.RequireConfirm(), controllers.Backup)
 			pluginAdmin.POST("/restore", middleware.RequireConfirm(), controllers.PluginRestore)
 		}
+	}
+
+	// OT（Open Token）网关：外部程序（VS Studio 插件 / WinForm 工具）
+	// 用 /ot/<token>/... 或 X-Nebula-OT 头直接调用网盘模块。
+	// 与 /api 隔离：这里只暴露白名单模块，按 token 的 scope 逐个校验。
+	otgw := r.Group("/ot/:token", middleware.OTAuth())
+	{
+		otgw.GET("/health", controllers.OTHealth)
+		otgw.GET("/files", controllers.OTFiles)
+		otgw.GET("/image/:id", controllers.OTImage)
+		otgw.GET("/stream/:id", controllers.OTStream)
 	}
 
 	// 插件 HTTP 页面：/ext/<plugin>/* → 反代到插件自己的 HTTP 服务。

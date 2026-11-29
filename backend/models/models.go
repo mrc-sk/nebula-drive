@@ -118,20 +118,20 @@ type FileTag struct {
 
 // Share 分享
 type Share struct {
-	ID          uint           `gorm:"primarykey" json:"id"`
-	FileID      uint           `gorm:"index;not null" json:"fileId"`
-	OwnerID     uint           `gorm:"index;not null" json:"ownerId"`
-	Password    string         `gorm:"size:64" json:"-"` // 空则公开
-	ExtractCode string         `gorm:"size:32;index" json:"extractCode"`
-	Downloads   int            `gorm:"default:0" json:"downloads"`
-	Views       int            `gorm:"default:0" json:"views"`
+	ID          uint   `gorm:"primarykey" json:"id"`
+	FileID      uint   `gorm:"index;not null" json:"fileId"`
+	OwnerID     uint   `gorm:"index;not null" json:"ownerId"`
+	Password    string `gorm:"size:64" json:"-"` // 空则公开
+	ExtractCode string `gorm:"size:32;index" json:"extractCode"`
+	Downloads   int    `gorm:"default:0" json:"downloads"`
+	Views       int    `gorm:"default:0" json:"views"`
 	// MaxDownloads 下载次数上限。0 表示不限（默认，兼容存量分享）。
 	// 达到上限后分享仍存在、仍可预览，但下载被拒绝（见 serveShareFile）。
-	MaxDownloads int        `gorm:"default:0" json:"maxDownloads"`
-	ExpireAt    *time.Time     `json:"expireAt"`
-	IsDir       bool           `json:"isDir"`
-	CreatedAt   time.Time      `json:"createdAt"`
-	DeletedAt   gorm.DeletedAt `gorm:"index" json:"-"`
+	MaxDownloads int            `gorm:"default:0" json:"maxDownloads"`
+	ExpireAt     *time.Time     `json:"expireAt"`
+	IsDir        bool           `json:"isDir"`
+	CreatedAt    time.Time      `json:"createdAt"`
+	DeletedAt    gorm.DeletedAt `gorm:"index" json:"-"`
 }
 
 // AuditLog 审计日志
@@ -238,6 +238,24 @@ type PersonalAccessToken struct {
 	Scope      string     `gorm:"size:256" json:"scope"`
 	LastUsedAt *time.Time `json:"lastUsedAt"`
 	ExpiresAt  *time.Time `json:"expiresAt"`
+	CreatedAt  time.Time  `json:"createdAt"`
+}
+
+// OTToken 是 autoAuto 端点简化后的开放令牌（Open Token）。
+// 与 PAT 的区别：OT 可通过 URL 路径 /ot/<token>/... 或 X-Nebula-OT 头传递，
+// 权限按 scope 细分（files:read / files:write / images:stream / share:read ...），
+// 专为外部程序（VS Studio 插件、WinForm 小工具）调用网盘模块设计。
+// Token 字段只存 SHA-256 哈希，明文仅在创建时返回一次。
+type OTToken struct {
+	ID         uint       `gorm:"primarykey" json:"id"`
+	UserID     uint       `gorm:"index;not null" json:"userId"`
+	Name       string     `gorm:"size:128;not null" json:"name"`
+	Token      string     `gorm:"uniqueIndex;size:128;not null" json:"-"`
+	Prefix     string     `gorm:"size:24" json:"prefix"`  // 展示用，如 ot_a1b2****
+	Scopes     string     `gorm:"size:512" json:"scopes"` // 空格分隔的权限
+	LastUsedAt *time.Time `json:"lastUsedAt"`
+	ExpiresAt  *time.Time `json:"expiresAt"`
+	Revoked    bool       `gorm:"default:false" json:"revoked"`
 	CreatedAt  time.Time  `json:"createdAt"`
 }
 
@@ -378,6 +396,7 @@ func AutoMigrate() error {
 		&User{}, &Group{}, &File{}, &FileObject{}, &Folder{}, &FileVersion{}, &FileTag{}, &Share{}, &Policy{}, &Setting{}, &Task{},
 		&Session{}, &EmailCode{}, &Plugin{}, &AuditLog{},
 		&Notification{}, &OAuthApp{}, &OAuthCode{}, &AccessToken{}, &PersonalAccessToken{},
+		&OTToken{},
 		&IPBan{},
 		&Plan{}, &RedemptionCode{}, &Subscription{}, &RedemptionLog{},
 		&SearchHistory{},

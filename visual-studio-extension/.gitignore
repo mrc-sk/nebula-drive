@@ -1,0 +1,7 @@
+# .NET 构建中间产物（源码与交付物 artifacts/NebulaDrive.vsix 才入库）
+src/**/bin/
+src/**/obj/
+*.pdb
+*.dll
+*.cache
+*.vs/

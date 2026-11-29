@@ -1,0 +1,86 @@
+<UserControl x:Class="NebulaDrive.Vsix.NebulaPanelControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignHeight="620" d:DesignWidth="360">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="14" Orientation="Vertical">
+            <TextBlock Text="NebulaDrive 端点面板" FontSize="16" FontWeight="Bold" Margin="0,0,0,4"
+                       Foreground="{DynamicResource VsBrush.WindowText}"/>
+            <TextBlock Text="给设计器里的 Ndb* 控件配置端点、鉴权与实时预览" TextWrapping="Wrap"
+                       FontSize="11" Margin="0,0,0,14"
+                       Foreground="{DynamicResource VsBrush.GrayText}"/>
+
+            <!-- 端点 -->
+            <TextBlock Text="端点 Endpoint" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <TextBox x:Name="EndpointBox" Text="http://localhost:5212" Margin="0,0,0,10"
+                     ToolTip="网盘根地址，例如 http://localhost:5212"/>
+
+            <!-- 鉴权方式 -->
+            <TextBlock Text="鉴权方式" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <ComboBox x:Name="AuthModeBox" Margin="0,0,0,10" SelectedIndex="0">
+                <ComboBoxItem Content="none - 匿名"/>
+                <ComboBoxItem Content="bearer - 登录态"/>
+                <ComboBoxItem Content="ot - OT 令牌"/>
+            </ComboBox>
+
+            <!-- 登录区 -->
+            <GroupBox x:Name="LoginGroup" Header="登录（bearer）" Margin="0,0,0,10" Visibility="Collapsed">
+                <StackPanel Margin="6">
+                    <TextBox x:Name="UserBox" Margin="0,0,0,6" ToolTip="用户名"/>
+                    <PasswordBox x:Name="PasswordBox" Margin="0,0,0,6" ToolTip="密码"/>
+                    <Button x:Name="LoginBtn" Content="登录并取 Token" Click="LoginBtn_Click" Padding="6,4"/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- OT 令牌区 -->
+            <GroupBox x:Name="OtGroup" Header="OT 令牌（ot）" Margin="0,0,0,10" Visibility="Collapsed">
+                <StackPanel Margin="6">
+                    <TextBox x:Name="OtTokenBox" Margin="0,0,0,6" ToolTip="形如 ot_xxx；留空可在服务端创建新令牌"/>
+                    <Button x:Name="NewOtBtn" Content="申请 OT 令牌" Click="NewOtBtn_Click" Padding="6,4"/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- 模块路径 -->
+            <TextBlock Text="模块路径 Module" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <TextBox x:Name="ModuleBox" Text="/api/health" Margin="0,0,0,6"
+                     ToolTip="以 / 开头，例如 /api/files 或 /ot/my-token/files"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <ComboBox x:Name="MethodBox" Width="80" SelectedIndex="0">
+                    <ComboBoxItem Content="GET"/>
+                    <ComboBoxItem Content="POST"/>
+                </ComboBox>
+                <Button x:Name="CallBtn" Content="测试调用" Click="CallBtn_Click" Width="90" Margin="8,0,0,0"/>
+                <Button x:Name="PingBtn" Content="Ping" Click="PingBtn_Click" Width="60" Margin="6,0,0,0"/>
+            </StackPanel>
+            <TextBox x:Name="BodyJsonBox" Text="{}" Margin="0,0,10,0" Height="26"
+                     FontFamily="Consolas" FontSize="11" ToolTip="POST 请求体 JSON"/>
+
+
+            <!-- 调用结果 -->
+            <TextBlock Text="响应" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <TextBox x:Name="ResultBox" AcceptsReturn="True" TextWrapping="Wrap" Height="130"
+                     IsReadOnly="True" VerticalScrollBarVisibility="Auto" Margin="0,0,0,10"
+                     FontFamily="Consolas" FontSize="11"/>
+
+            <!-- 实时图片 -->
+            <GroupBox Header="实时图片预览（SSE）" Margin="0,0,0,10">
+                <StackPanel Margin="6">
+                    <TextBox x:Name="ImagePathBox" Text="/ot/stream" Margin="0,0,0,6"
+                             ToolTip="图片流路径，服务端持续写 data:base64"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <Button x:Name="StreamStartBtn" Content="开始推流" Click="StreamStartBtn_Click" Width="80"/>
+                        <Button x:Name="StreamStopBtn" Content="停止" Click="StreamStopBtn_Click" Width="60" Margin="6,0,0,0"/>
+                    </StackPanel>
+                    <Image x:Name="PreviewImage" Height="140" Stretch="Uniform" StretchDirection="Both"/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- 复制配置 -->
+            <Button x:Name="CopyConfigBtn" Content="复制控件 ConfigJson" Click="CopyConfigBtn_Click" Padding="6,4"/>
+            <TextBlock x:Name="StatusBlock" Text="" Margin="0,8,0,0" FontSize="11"
+                       Foreground="{DynamicResource VsBrush.GrayText}" TextWrapping="Wrap"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

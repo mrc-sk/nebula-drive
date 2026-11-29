@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+
+  <Commands package="guidNebulaPackage">
+    <Groups>
+      <Group guid="guidNebulaCmdSet" id="MyMenuGroup" priority="0x0600">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_TOOLS" />
+      </Group>
+    </Groups>
+    <Buttons>
+      <Button guid="guidNebulaCmdSet" id="ShowToolWindowCmd" priority="0x0100" type="Button">
+        <Parent guid="guidNebulaCmdSet" id="MyMenuGroup" />
+        <Icon guid="guidImages" id="bmpPic1" />
+        <Strings>
+          <ButtonText>NebulaDrive 端点面板</ButtonText>
+          <LocCanonicalName>.NebulaDrive.ShowPanel</LocCanonicalName>
+        </Strings>
+      </Button>
+    </Buttons>
+    <Bitmaps>
+      <Bitmap guid="guidImages" href="Resources\Images.png" usedList="bmpPic1" />
+    </Bitmaps>
+  </Commands>
+
+  <Symbols>
+    <GuidSymbol name="guidNebulaPackage" value="{b6a2d1e4-7c33-4f8a-9e21-0d5c4b8f6a10}" />
+    <GuidSymbol name="guidNebulaCmdSet" value="{c13e9f20-5a7d-4e61-b832-9f4a7d2e6c81}">
+      <IDSymbol name="MyMenuGroup" value="0x1020" />
+      <IDSymbol name="ShowToolWindowCmd" value="0x0100" />
+    </GuidSymbol>
+    <GuidSymbol name="guidImages" value="{e7d3a5b1-9c24-4f68-a0d2-1b3e5f7c9a42}">
+      <IDSymbol name="bmpPic1" value="1" />
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+  <Metadata>
+    <Identity Id="NebulaDrive.VisualStudio.8f3a1c2e" Version="1.0.0" Language="zh-CN" Publisher="NebulaDrive" />
+    <DisplayName>NebulaDrive 端点控件</DisplayName>
+    <Description xml:space="preserve">在 Visual Studio 设计器里拖入 Ndb* 控件，配置网盘端点、OT 令牌与登录，即可调用模块并实时显示图片。支持 WinForm / WPF，兼容 .NET 6 / 8 / 10。</Description>
+    <MoreInfo>https://github.com/mrc-sk/nebula-drive</MoreInfo>
+    <License>LICENSE.txt</License>
+    <Tags>nebula,drive,controls,ot,endpoint,winforms,wpf</Tags>
+  </Metadata>
+  <Installation>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.0,18.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[16.0,17.0)">
+      <ProductArchitecture>x86</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+  <Dependencies>
+    <Dependency Id="Microsoft.Framework.NDP" DisplayName=".NET Framework" d:Source="Manual" Version="[4.7.2,)" />
+  </Dependencies>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[16.0,18.0)" DisplayName="Visual Studio 核心编辑器" />
+  </Prerequisites>
+  <!--
+    资产路径全部写成静态相对路径：本 manifest 由 tools/pack_vsix.py 直接封入 .vsix，
+    不经过 VS MSBuild 的 token 替换，因此不能使用 |%CurrentProject%| 之类占位符。
+  -->
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="NebulaDrive.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.Assembly" Path="NebulaDrive.Vsix.dll" AssemblyName="NebulaDrive.Vsix" />
+    <Asset Type="Microsoft.VisualStudio.Assembly" Path="NebulaDrive.Controls.dll" AssemblyName="NebulaDrive.Controls" />
+  </Assets>
+</PackageManifest>

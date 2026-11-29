@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    NebulaDrive 可视化控件库。
+    多目标：net472（供 VS2019/2022 设计器与本 VSIX 加载），
+            net6.0-windows / net8.0-windows / net10.0-windows（供用户的 SDK 风格项目）。
+    同一套源码同时产出 WinForm 与 WPF 控件；控件统一带 Ndb 前缀，避免与原版控件撞名。
+  -->
+  <PropertyGroup>
+    <TargetFrameworks>net472;net6.0-windows;net8.0-windows;net10.0-windows</TargetFrameworks>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AssemblyName>NebulaDrive.Controls</AssemblyName>
+    <RootNamespace>NebulaDrive.Controls</RootNamespace>
+    <Version>1.0.0</Version>
+    <Company>NebulaDrive</Company>
+    <Product>NebulaDrive Visual Studio Extension</Product>
+    <Description>NebulaDrive 端点可视化控件（WinForm + WPF），支持 OT 令牌与登录调用。</Description>
+    <!-- 设计期配置属性由 ConfigJson 统一承载，不逐个序列化 -->
+    <NoWarn>$(NoWarn);WFO1000</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <!-- net472 的 HttpClient 在独立程序集里 -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+
+  <!-- net6/8/10 需要显式启用 WindowsDesktop（UseWPF/UseWindowsForms 已隐含，此处仅注释说明） -->
+</Project>

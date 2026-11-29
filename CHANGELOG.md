@@ -16,6 +16,8 @@
 | 2 | CI · 插件 | 恢复 `backend/cmd/pbclus-pack/`（V26-11.0 重构时误删），Smoke workflow 不再是红的；官方插件包 `pack/inspect/verify/unpack/keygen` 制作能力一并复活 |
 | 3 | 用户偏好 | 个人设置面板可自定义项从 4 项扩到 **24 项**，分基础 / 界面外观 / 文件浏览 / 交互 / 高级五组，全部持久化到 localStorage 并对旧配置自动补默认值。视图模式、排序、隐藏文件、减少动画、头像光晕等已接真实 UI 消费点 |
 | 4 | 管理员设置 | 修复后台设置「存了没用」的结构性问题：前端驼峰 key 与后端点号 key 命名错位，导致 20+ 项保存后不生效。新增双向 key 映射层 + 值字符串化（后端绑定 `map[string]string`）；WebDAV 方法改存 JSON 数组对齐后端。新增 20+ 个后端真读的设置项：安全响应头（CSP/HSTS/Frame-Options/Referrer，支持 off 关闭）、登录失败阈值与封禁时长、手动 IP 黑名单（精确 IP + CIDR）、三类限流、CORS 白名单、TLS 模式/域名等，均有 seed 默认值与测试 |
+| 5 | OT · 开放令牌 | 新增 **OT（Open Token）** 端点系统：带名字与细粒度 scope 的令牌，外部程序可经 `/ot/<token>/...` 路径、`X-Nebula-OT` 头或 `?ot=` 调用网盘模块。令牌只存哈希、明文仅创建时返回一次；支持列文件（`files:read`）、取图（`images:read`）、服务端 SSE 实时推图（`images:stream`），以及到期/撤销/scope 拦截。管理 API：`/api/ot/create`、`/api/ot`、`/api/ot/:id` |
+| 6 | Visual Studio 插件 | 新增 `visual-studio-extension/`：可装载的 `.vsix`（VS2019/2022）。设计器拖 `NdbButton` / `NdbImage`（WinForm + WPF，net472/6/8/10 四目标），侧面板配置端点、登录取 Token、申请 OT、测试调用与 SSE 实时图片预览；纯 CLI 构建（`build.ps1`），无需 VS IDE |
 
 ### 兼容说明
 
