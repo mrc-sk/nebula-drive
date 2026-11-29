@@ -5,6 +5,15 @@
 > 审查方式：全量逐文件精读（只读，未修改任何代码）
 > 副署日期：2026-10-01
 
+> **后续状态更新（2026-11-29）**：本文是 2026-10-01 的**历史审查快照**，
+> 下文 §4.4「零集成测试」、§4.5「无 CI」、§6 表 #13「CI 未加」、#14「README 待同步」
+> 均已过时——现存 `.github/workflows/` 下 4 个 workflow（go-ci 带 `go test -race`、
+> frontend-ci 带 `frontend_dist` 同步守卫）、README 已声明 AGPL-3.0 与 WebDAV 已知限制。
+> 本轮另补 `webdav/webdav_integration_test.go`，用真 SQLite + Basic Auth + 全方法 Match
+> 打通 handler 全链路，覆盖路径穿越 / 归属隔离 / LOCK 独占 / PUT 往返，并做变异验证
+> （去掉 `path.Clean` 后穿越用例立刻 FAIL）。具体修复过程见 `FIXLOG.md`。
+> 做状态判断请以 `FIXLOG.md` 与代码为准，不要照本文的旧清单直接动手。
+
 ---
 
 ## 0. 总体结论

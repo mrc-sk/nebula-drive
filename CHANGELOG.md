@@ -22,6 +22,7 @@
 | 8 | 扩展点 803 · 可视化制作器 | 扩展点从 108 个核心 hook 扩到 **803 个**（108 核心 + 695 细粒度点，形如 `onFileUploadBefore.docx`）。细分点由 `gen_hooks_fine.py` 生成，经统一 `Fine()/FineDecide()` 派发；核心 hook 触发时自动带出有订阅者的细分点，无订阅者零开销。新增 admin 插件制作器页面：图形化配置元数据/扩展点/权限/页面/设置项，实时预览并导出标准插件包 zip。`ListAllPluginPoints` API 返回全部 803 点 |
 | 9 | 多分辨率适配 | 适配手机（375px）到超宽屏（3440px+）：tailwind 新增 xs/3xl/4xl/5xl 断点；新增 `useBreakpoint` hook（80ms 防抖、触摸/高 DPI 检测）统一替换散落的 matchMedia；大屏内容区限宽居中（1800/2200/2800px）与字体缩放，侧栏宽屏加宽；手机列表三档响应式栅格（隐藏大小/时间列）、网格视图最高 12 列；触摸目标 44px、刘海屏安全区、横屏矮屏压缩、高 DPI 发丝边框、细滚动条、系统减少动画兜底。真浏览器 6 档分辨率 25/25 验证通过 |
 | 10 | 前端二级懒加载 | 补上 CODE_REVIEW 标注的「Files 页内联重依赖」优化：视频/音频/Office 预览组件改 `React.lazy`，echarts 图表抽成 `LazyChart` 按需加载。**Files 1.4MB → 56KB（-96%）、Dashboard 1.2MB → 12KB（-99%）**，plyr/hls.js/mammoth/xlsx/jszip/echarts 全部拆成独立 chunk，只在真正预览对应文件时下载 |
+| 11 | WebDAV 集成测试 | 补上 CODE_REVIEW §4.4 点名的「零集成测试」缺口：新增 `webdav_integration_test.go`，真 SQLite + Basic Auth + 全方法 `Match` 打通 handler 全链路，覆盖路径穿越、归属隔离、LOCK 独占、PUT/GET 往返等 P0 回归场景；变异验证（移除 `path.Clean` 后穿越用例立刻 FAIL）证明测试有效。同步修正 CODE_REVIEW 里已过时的 CI/测试状态结论 |
 
 ### 兼容说明
 
