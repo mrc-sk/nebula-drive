@@ -162,7 +162,7 @@ export default function Dashboard() {
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 3xl:grid-cols-6">
             {cards.map((c) => (
               <div key={c.label} className="glass rounded-2xl p-5">
                 <div className="flex items-start justify-between">

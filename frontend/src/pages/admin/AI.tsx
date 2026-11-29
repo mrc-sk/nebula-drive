@@ -245,7 +245,7 @@ export default function AISettings() {
         </div>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
+      <div className="grid gap-4 lg:grid-cols-[1fr_320px] 3xl:grid-cols-[1fr_420px] 4xl:grid-cols-[1fr_480px]">
         <div className="space-y-4">
           {/* 总开关 */}
           <Section title={t('ai.general')}>

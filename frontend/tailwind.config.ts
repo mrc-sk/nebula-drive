@@ -5,6 +5,19 @@ export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
+      // 多分辨率断点：覆盖小屏手机 → 4K/5K 桌面。
+      // xs 用于窄屏手机；3xl 以上给超宽屏做多栏与内容限宽。
+      screens: {
+        xs: '400px',
+        sm: '640px',
+        md: '768px',
+        lg: '1024px',
+        xl: '1280px',
+        '2xl': '1536px',
+        '3xl': '1920px',
+        '4xl': '2560px',
+        '5xl': '3440px',
+      },
       colors: {
         // 主题色：深空紫蓝 + 霓虹青
         nebula: {

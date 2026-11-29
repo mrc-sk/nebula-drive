@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Outlet, NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { useBreakpoint } from '../hooks/useBreakpoint'
 import {
   Menu,
   X,
@@ -184,7 +185,8 @@ export default function MainLayout(props: MainLayoutProps) {
   const prefs = useUserPrefsStore()
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [isMobile, setIsMobile] = useState(false)
+  const bp = useBreakpoint()
+  const isMobile = bp.isMobile
   const [menuOpen, setMenuOpen] = useState(false)
   const [prefsOpen, setPrefsOpen] = useState(false)
   const [pluginSettingsOpen, setPluginSettingsOpen] = useState(false)
@@ -267,16 +269,8 @@ export default function MainLayout(props: MainLayoutProps) {
     return () => { alive = false }
   }, [])
 
-  useEffect(() => {
-    const check = () => {
-      const m = window.innerWidth < 768
-      setIsMobile(m)
-      if (m) setCollapsed(true)
-    }
-    check()
-    window.addEventListener('resize', check)
-    return () => window.removeEventListener('resize', check)
-  }, [])
+  // 断点检测与旋转由 useBreakpoint 统一负责；进入移动端时自动折叠侧栏。
+  useEffect(() => { if (isMobile) setCollapsed(true) }, [isMobile])
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -303,7 +297,7 @@ export default function MainLayout(props: MainLayoutProps) {
   const sidebar = (
     <aside
       className={`glass-strong relative flex h-full shrink-0 flex-col border-r border-white/10 transition-[width] duration-300 ${
-        collapsed ? 'w-16' : 'w-60'
+        collapsed ? 'w-16' : bp.isWide ? 'w-72 3xl:w-80' : 'w-60'
       } ${isMobile ? 'hidden' : ''}`}
     >
       <SidebarHeader collapsed={collapsed} brand={brand} onToggle={() => setCollapsed((v) => !v)} />
@@ -567,8 +561,10 @@ export default function MainLayout(props: MainLayoutProps) {
       {mobileDrawer}
       <div className="flex h-full min-w-0 flex-1 flex-col">
         {topbar}
-        <main className="min-h-0 flex-1 overflow-y-auto px-3 py-4 pb-20 md:px-6 md:pb-6">
-          {children ?? <Outlet />}
+        <main className="min-h-0 flex-1 overflow-y-auto px-3 py-4 pb-20 md:px-6 md:pb-6 3xl:px-10 4xl:px-14">
+          <div className="responsive-container">
+            {children ?? <Outlet />}
+          </div>
         </main>
         {isMobile && <MobileTabBar />}
       </div>

@@ -557,3 +557,79 @@ html.reduce-motion *::after {
   transition-duration: 0.001ms !important;
   scroll-behavior: auto !important;
 }
+
+/* ============================================================
+   多分辨率适配（手机 → 平板 → 桌面 → 4K/5K）
+   ============================================================ */
+
+/* 内容区在大屏上限宽，避免 4K 上文字行过长、控件被拉扁。
+   用 margin:auto 居中，窄屏不生效。 */
+@media (min-width: 1920px) {
+  .responsive-container {
+    max-width: 1800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media (min-width: 2560px) {
+  .responsive-container { max-width: 2200px; }
+  html { font-size: 17px; }
+}
+@media (min-width: 3440px) {
+  .responsive-container { max-width: 2800px; }
+  html { font-size: 18px; }
+}
+
+/* 窄屏（手机 / 高 DPI 小窗）：压缩间距与字号，增大触摸目标 */
+@media (max-width: 639px) {
+  html { font-size: 14px; }
+  button, [role="button"], input, select, textarea {
+    min-height: 40px;
+  }
+  /* 隐藏过长的数字/ID，避免撑破 flex 布局 */
+  .truncate-mobile { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+}
+
+/* 触摸设备：去掉 sticky hover 造成的粘滞态，加大可点区域 */
+@media (pointer: coarse) {
+  button, [role="button"] { min-height: 44px; }
+  .hover\:bg-white\/10:hover { background-color: transparent; }
+}
+
+/* 刘海屏 / 圆角屏安全区（移动端底部导航与顶栏） */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem); }
+  .safe-top { padding-top: calc(env(safe-area-inset-top) + 0.5rem); }
+}
+
+/* 高 DPI 下 1px 边框更清晰 */
+@media (min-resolution: 2dppx) {
+  .hairline { border-width: 0.5px; }
+}
+
+/* 横屏矮屏（如手机横放）：减少纵向 padding */
+@media (max-height: 500px) and (orientation: landscape) {
+  .compact-height { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+}
+
+/* 超宽屏下背景光斑避免过于拉伸 */
+@media (min-width: 2560px) {
+  .acrylic-blob { transform: scale(1.4); }
+}
+
+/* 细滚动条，暗色主题下更自然 */
+* { scrollbar-width: thin; scrollbar-color: rgba(148,163,184,0.35) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.35); border-radius: 9999px; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(148,163,184,0.55); }
+
+/* 减少动画偏好（与 App.tsx reduceMotion 联动，CSS 层兜底） */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

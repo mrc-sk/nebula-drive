@@ -1182,14 +1182,14 @@ export default function Files() {
               </div>
             ) : view === 'list' ? (
               <div>
-                <div className="sticky top-0 z-10 grid grid-cols-[auto_1fr_90px_130px_auto] gap-2 border-b border-white/10 bg-black/20 px-4 py-2 text-xs text-slate-400 backdrop-blur">
+                <div className="sticky top-0 z-10 grid grid-cols-[auto_1fr_auto] gap-2 border-b border-white/10 bg-black/20 px-4 py-2 text-xs text-slate-400 backdrop-blur sm:grid-cols-[auto_1fr_90px_auto] md:grid-cols-[auto_1fr_90px_130px_auto]">
                   <button type="button" onClick={() => setSelectedIds(selectedIds.size === rows.length ? new Set() : new Set(rows.map((r) => r.file.id)))} className="text-slate-300 hover:text-white">
                     {selectedIds.size === rows.length ? <CheckSquare className="h-4 w-4 text-cyan-glow" /> : <Square className="h-4 w-4" />}
                   </button>
                   <span>{t('ns_files.name')}</span>
-                  <span>{t('ns_files.size')}</span>
-                  <span className="hidden sm:block">{t('ns_files.modified')}</span>
-                  <span className="text-right">{t('type')}</span>
+                  <span className="hidden sm:block">{t('ns_files.size')}</span>
+                  <span className="hidden md:block">{t('ns_files.modified')}</span>
+                  <span className="hidden text-right sm:block">{t('type')}</span>
                 </div>
                 {rows.map(({ file: f, prefix }) => {
                   const { Icon, cls } = fileIcon(f)
@@ -1197,7 +1197,7 @@ export default function Files() {
                   return (
                     <div
                       key={`${f.id}-${prefix || ''}`}
-                      className={`grid grid-cols-[auto_1fr_90px_130px_auto] items-center gap-2 px-4 py-2.5 text-sm transition ${sel ? 'bg-nebula-500/20' : 'hover:bg-white/5'}`}
+                      className={`grid grid-cols-[auto_1fr_auto] items-center gap-2 px-4 py-2.5 text-sm transition sm:grid-cols-[auto_1fr_90px_auto] md:grid-cols-[auto_1fr_90px_130px_auto] ${sel ? 'bg-nebula-500/20' : 'hover:bg-white/5'}`}
                       onClick={(e) => {
                         e.stopPropagation()
                         if (e.shiftKey || e.ctrlKey || e.metaKey) toggleSelect(f.id, true)
@@ -1237,8 +1237,8 @@ export default function Files() {
                           </span>
                         )}
                       </div>
-                      <span className="text-xs text-slate-400">{f.isDir ? '—' : formatSize(f.size)}</span>
-                      <span className="hidden truncate text-xs text-slate-400 sm:block">{formatTime(f.updatedAt)}</span>
+                      <span className="hidden text-xs text-slate-400 sm:block">{f.isDir ? '—' : formatSize(f.size)}</span>
+                      <span className="hidden truncate text-xs text-slate-400 md:block">{formatTime(f.updatedAt)}</span>
                       <div className="flex items-center justify-end gap-0.5" onClick={(e) => e.stopPropagation()}>
                         <RowActions
                           f={f} trash={trashMode}
@@ -1258,7 +1258,7 @@ export default function Files() {
                 })}
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-3 p-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+              <div className="grid grid-cols-2 gap-3 p-3 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 2xl:grid-cols-8 3xl:grid-cols-10 4xl:grid-cols-12">
                 {rows.map(({ file: f, prefix }) => {
                   const { Icon, cls } = fileIcon(f)
                   const sel = selectedIds.has(f.id)
