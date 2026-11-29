@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   FolderPlus, Upload, Trash2, List, LayoutGrid, Folder, FileText, Image as ImageIcon, Film, Music,
@@ -13,9 +13,11 @@ import {
 import MainLayout from '../layouts/MainLayout'
 import { useUserPrefsStore, type SelectMode } from '../store/user'
 import { useAuthStore } from '../store/auth'
-import VideoPlayer from '../components/preview/VideoPlayer'
-import AudioPlayer from '../components/preview/AudioPlayer'
-import OfficePreview from '../components/preview/OfficePreview'
+// 预览组件二级懒加载：plyr/hls.js/mammoth/xlsx/jszip 合计 ~1.2MB，
+// 只在真正打开对应类型文件时才下载，不阻塞 Files 首屏。
+const VideoPlayer = lazy(() => import('../components/preview/VideoPlayer'))
+const AudioPlayer = lazy(() => import('../components/preview/AudioPlayer'))
+const OfficePreview = lazy(() => import('../components/preview/OfficePreview'))
 
 /* ============================== 标签预设色 ============================== */
 const TAG_COLORS = [
@@ -598,9 +600,13 @@ function PreviewModal({ file, onClose, onDownload }: { file: FileItem; onClose: 
             : (kind === 'image' || kind === 'video' || kind === 'audio' || kind === 'pdf' || kind === 'office') && !url ? <Loader2 className="h-7 w-7 animate-spin text-nebula-300" />
             : kind === 'text' && text === null ? <Loader2 className="h-7 w-7 animate-spin text-nebula-300" />
             : kind === 'image' ? <img src={url || undefined} alt={file.name} className="max-h-[70vh] max-w-full rounded-xl" />
-            : kind === 'video' ? <VideoPlayer src={url || ''} mimeType={file.mimeType} />
-            : kind === 'audio' ? <AudioPlayer src={url || ''} mimeType={file.mimeType} />
-            : kind === 'office' ? <OfficePreview fileUrl={url || ''} fileExtension={file.extension} fileName={file.name} />
+            : kind === 'video' || kind === 'audio' || kind === 'office' ? (
+              <Suspense fallback={<div className="grid h-40 place-items-center"><Loader2 className="h-6 w-6 animate-spin text-nebula-300" /></div>}>
+                {kind === 'video' ? <VideoPlayer src={url || ''} mimeType={file.mimeType} />
+                  : kind === 'audio' ? <AudioPlayer src={url || ''} mimeType={file.mimeType} />
+                  : <OfficePreview fileUrl={url || ''} fileExtension={file.extension} fileName={file.name} />}
+              </Suspense>
+            )
             : kind === 'pdf' ? <iframe src={url || undefined} title={file.name} className="h-[70vh] w-full rounded-xl" />
             : <pre className="max-h-[70vh] w-full overflow-auto whitespace-pre-wrap break-words rounded-xl bg-black/20 p-4 font-mono text-xs leading-relaxed text-cyan-100">{text}</pre>}
         </div>

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Users, FileText, Share2, HardDrive, Loader2, Inbox } from 'lucide-react'
-import ReactECharts from 'echarts-for-react'
+import LazyChart from '../../components/LazyChart'
 import type { EChartsOption } from 'echarts'
 import { api } from '../../api/client'
 
@@ -350,7 +350,7 @@ function TrafficChart({ data }: { data: { date: string; upload: number; download
       ],
     }
   }, [data, t])
-  return <ReactECharts option={option} style={{ height: 280 }} notMerge />
+  return <LazyChart option={option} height={280} />
 }
 
 /* ============================== 文件类型分布饼图 ============================== */
@@ -406,7 +406,7 @@ function FileTypesChart({ data }: { data: { name: string; value: number }[] }) {
       ],
     }
   }, [data, t])
-  return <ReactECharts option={option} style={{ height: 280 }} notMerge />
+  return <LazyChart option={option} height={280} />
 }
 
 /* ============================== 用户活跃度热力图 ============================== */
@@ -462,7 +462,7 @@ function ActivityHeatmap({ data }: { data: { date: string; count: number }[] }) 
   }, [data, t])
   return (
     <div className="overflow-x-auto">
-      <ReactECharts option={option} style={{ height: 200, minWidth: 560 }} notMerge />
+      <LazyChart option={option} height={200} minWidth={560} />
     </div>
   )
 }
