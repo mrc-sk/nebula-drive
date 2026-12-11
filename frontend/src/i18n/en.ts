@@ -368,6 +368,7 @@ export default {
     plugins: 'Plugins',
     aiSettings: 'AI Settings',
     pluginBuilder: 'Plugin Builder',
+    designer: 'Designer',
     about: 'About',
     exitAdmin: 'Exit Admin',
     totalUsers: 'Total Users',

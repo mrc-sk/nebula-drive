@@ -23,6 +23,7 @@
 | 9 | 多分辨率适配 | 适配手机（375px）到超宽屏（3440px+）：tailwind 新增 xs/3xl/4xl/5xl 断点；新增 `useBreakpoint` hook（80ms 防抖、触摸/高 DPI 检测）统一替换散落的 matchMedia；大屏内容区限宽居中（1800/2200/2800px）与字体缩放，侧栏宽屏加宽；手机列表三档响应式栅格（隐藏大小/时间列）、网格视图最高 12 列；触摸目标 44px、刘海屏安全区、横屏矮屏压缩、高 DPI 发丝边框、细滚动条、系统减少动画兜底。真浏览器 6 档分辨率 25/25 验证通过 |
 | 10 | 前端二级懒加载 | 补上 CODE_REVIEW 标注的「Files 页内联重依赖」优化：视频/音频/Office 预览组件改 `React.lazy`，echarts 图表抽成 `LazyChart` 按需加载。**Files 1.4MB → 56KB（-96%）、Dashboard 1.2MB → 12KB（-99%）**，plyr/hls.js/mammoth/xlsx/jszip/echarts 全部拆成独立 chunk，只在真正预览对应文件时下载 |
 | 11 | WebDAV 集成测试 | 补上 CODE_REVIEW §4.4 点名的「零集成测试」缺口：新增 `webdav_integration_test.go`，真 SQLite + Basic Auth + 全方法 `Match` 打通 handler 全链路，覆盖路径穿越、归属隔离、LOCK 独占、PUT/GET 往返等 P0 回归场景；变异验证（移除 `path.Clean` 后穿越用例立刻 FAIL）证明测试有效。同步修正 CODE_REVIEW 里已过时的 CI/测试状态结论 |
+| 12 | 可视化设计器 | 新增 `/admin/designer` 页面设计器：左侧控件库（10 种控件，基础/布局/数据三类）拖拽到中间画布，右侧属性面板按控件类型自动生成表单；支持嵌套容器、画布内排序、复制删除、撤销重做、预览模式、多页面管理。设计结果存本机并自动落盘，可导出 JSON 备份或**导出 TSX 组件源码直接纳入正式版构建**；`/p/<slug>` 提供运行时渲染。核心拆成 `src/designer/`（types/registry/store/Renderer/exporter），新增控件只需注册一条。真浏览器 13/13 验证通过 |
 
 ### 兼容说明
 
