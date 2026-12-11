@@ -368,7 +368,6 @@ export default {
     plugins: 'プラグイン',
     aiSettings: 'AI 設定',
     pluginBuilder: 'プラグインビルダー',
-    designer: 'デザイナー',
     about: 'このアプリについて',
     exitAdmin: '管理パネルを終了',
     totalUsers: 'ユーザー総数',

@@ -101,3 +101,11 @@ visual-studio-extension/tools/*_cdp.mjs
 *.exe
 *.vsix
 *.zip
+
+# 前端设计器：本地自用，不入库（避免误导新用户以为是正式功能）
+frontend/src/designer/
+frontend/src/pages/admin/Designer.tsx
+frontend/src/pages/CustomPage.tsx
+
+# 本地自用设计器整个文件夹（含源码与辅助脚本），不入库
+.local-designer/

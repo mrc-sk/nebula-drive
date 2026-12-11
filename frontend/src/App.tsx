@@ -36,8 +36,6 @@ const AIAssistant = lazy(() => import('./pages/AIAssistant'))
 const CodeSpace = lazy(() => import('./pages/CodeSpace'))
 const AISettings = lazy(() => import('./pages/admin/AI'))
 const PluginBuilder = lazy(() => import('./pages/admin/PluginBuilder'))
-const Designer = lazy(() => import('./pages/admin/Designer'))
-const CustomPage = lazy(() => import('./pages/CustomPage'))
 
 /**
  * 已安装 + 已登录 才能访问的页面的统一守卫。
@@ -348,7 +346,6 @@ export default function App() {
         <Route path="/search" element={<GuardedPage installed={installed} authBusy={authBusy} user={user}><SearchResults /></GuardedPage>} />
         <Route path="/ai" element={<GuardedPage installed={installed} authBusy={authBusy} user={user}><AIAssistant /></GuardedPage>} />
         <Route path="/code" element={<GuardedPage installed={installed} authBusy={authBusy} user={user}><CodeSpace /></GuardedPage>} />
-        <Route path="/p/:slug" element={<GuardedPage installed={installed} authBusy={authBusy} user={user}><CustomPage /></GuardedPage>} />
         <Route
           path="/share/:id"
           element={
@@ -389,7 +386,6 @@ export default function App() {
           <Route path="tasks" element={<Tasks />} />
           <Route path="plugins" element={<Plugins />} />
           <Route path="plugin-builder" element={<PluginBuilder />} />
-          <Route path="designer" element={<Designer />} />
           <Route path="ai" element={<AISettings />} />
           <Route path="about" element={<About />} />
           <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />

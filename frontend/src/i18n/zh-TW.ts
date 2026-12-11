@@ -368,7 +368,6 @@ export default {
     plugins: '外掛',
     aiSettings: 'AI 設定',
     pluginBuilder: '插件製作器',
-    designer: '設計器',
     about: '關於',
     exitAdmin: '離開後台',
     totalUsers: '使用者總數',
